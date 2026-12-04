@@ -46,12 +46,12 @@
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                    <div class="stat-num">7</div>
+                    <div class="stat-num">9</div>
                     <div class="stat-lbl">Títulos</div>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                    <div class="stat-num red">4</div>
+                    <div class="stat-num red">3</div>
                     <div class="stat-lbl">Virgens de Títulos</div>
                 </div>
             </div>
@@ -74,9 +74,10 @@
                 </div>
                 <div class="card-body">
                     <h3 class="nome">Diego 🐫​</h3>
-                    <p class="bio">O maior campeão, parou no tempo, será?... Dinastia.</p>
+                    <p class="bio">O maior campeão com 3 títulos, parou no tempo, será?...</p>
                     <ul class="titulos-lista">
-                        <li>🏆 <strong>Liga Cartola:</strong> 2023, 2024</li>
+                        <li>🏆 <strong>Liga Cartola:</strong> 2023</li>
+                        <li>🏆 <strong>Liga Cartola:</strong> 2024</li>
                         <li>🏆 <strong>Copa Cartola:</strong> 1ª Edição 2024</li>
                     </ul>
                 </div>
@@ -88,10 +89,24 @@
                 </div>
                 <div class="card-body">
                     <h3 class="nome">Kaio 🦄</h3>
-                    <p class="bio">2 Títulos. ▶️YouTube men, será?</p>
+                    <p class="bio">2 Títulos. ▶️ YouTube men, será?</p>
                     <ul class="titulos-lista">
                         <li>🏆 <strong>Liga Cartola:</strong> 2025</li>
                         <li>🏆 <strong>5ª Copa Cartola:</strong> 2026</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card-jogador card-jogador">
+                <audio id="som-yago" src="audio/Yago.ogg"></audio>
+                <div class="card-header">
+                    <img src="img/Yago.jpg" alt="Yago" class="avatar">
+                </div>
+                <div class="card-body">
+                    <h3 class="nome">Yago 🐃</h3>
+                    <p class="bio">1 Título. Ajuda a pagar a premiação(ás vezes)...(Assinou o Youtube pro em 2026? Sim ou claro? ▶️).</p>
+                    <ul class="titulos-lista">
+                        <li>🏆 <strong>Liga Cartola:</strong> 2026</li>
                     </ul>
                 </div>
             </div>
@@ -143,18 +158,7 @@
                 </div>
                 <div class="card-body">
                     <h3 class="nome">Mark 🐷</h3>
-                    <p class="bio">0 Títulos. Participação figurativa mas paga certinho.</p>
-                </div>
-            </div>
-
-            <div class="card-jogador card-bagre">
-                <audio id="som-yago" src="audio/Yago.ogg"></audio>
-                <div class="card-header">
-                    <img src="img/Yago.jpg" alt="Yago" class="avatar">
-                </div>
-                <div class="card-body">
-                    <h3 class="nome">Yago 🐃</h3>
-                    <p class="bio">0 Títulos. Ajuda a pagar a premiação(ás vezes).</p>
+                    <p class="bio">0 Títulos. Participação figurativa só para ser zuado pela ruindade mas paga certinho.</p>
                 </div>
             </div>
 
@@ -164,7 +168,7 @@
                 </div>
                 <div class="card-body">
                     <h3 class="nome">Pato 🦆</h3>
-                    <p class="bio">0 Títulos. Freguesia garantida e brasiliense safado, nessa temporada ele largou.</p>
+                    <p class="bio">Menção honrosa ao patinho que antiguamente participava. brasiliense safado.</p>
                 </div>
             </div>
 
@@ -192,7 +196,7 @@
             <!-- Relógio da Humilhação -->
             <div class="card-zoeira">
                 <h3>⏱️ Relógio da Humilhação</h3>
-                <p>Tempo exato que Mark, Yago e Pato estão sem ganhar NADA no Cartola:</p>
+                <p>Tempo exato que Mark está sem ganhar NADA no Cartola:</p>
                 <div id="cronometro" class="cronometro-display">Carregando humilhação...</div>
             </div>
 
@@ -256,13 +260,28 @@
             
             <p id="texto-mark-goku" class="texto-destaque" style="margin-top: 15px; color: #f1c40f;">Fase 1: O Início da Ilusão...</p>
         </div>
+            <div class="probabilidade-box">
+            <h4 style="color: #fff; margin-bottom: 10px; font-size: 1.1rem;">📊 Simulador de chance de Título do Mark (Temporada 2027)</h4>
+            <button id="btn-prob-mark" class="btn-acao btn-probabilidade">Calcular Chance de Título do Mark </button>
+            
+            <div id="area-calculo" class="area-calculo" style="display: none;">
+                <div class="barra-container">
+                    <div id="barra-progresso" class="barra-progresso"></div>
+                </div>
+                <div id="numero-probabilidade" class="numero-prob">0%</div>
+                <p id="status-probabilidade" class="status-prob">Iniciando varredura...</p>
+            </div>
+        </div>
     </div>
+
+    <!-- CALCULADORA DE PROBABILIDADE 2027 -->
+    
 </section>
 
 <!-- TABELA DO CARTOLA (MODO ESTÁTICO) -->
 <section id="tabela" class="container">
     <div class="section-header" style="border-bottom-color: orangered">
-        <h2 style="color:orangered;">Tabela Oficial da Liga Clássica 📈</h2>
+        <h2 style="color:orangered;">Tabela Oficial da Liga Clássica 2026 - Encerrada 📈</h2>
         <span class="badge" style="background-color: orangered;">ATUALIZADA</span>
     </div>
 
@@ -321,7 +340,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-brand">The Piruletas 🍭​</div>
-        <div class="footer-sub">Cartola FC 🎩​ &middot; Desde 2023 &middot; 8 guerreiros, 4 lendas e 4 bagres</div>
+        <div class="footer-sub">Cartola FC 🎩​ &middot; Desde 2023 &middot; 8 guerreiros, autistas e bagres</div>
     </footer>
 
     <script src="index.js"></script>

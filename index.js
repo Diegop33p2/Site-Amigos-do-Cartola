@@ -165,14 +165,14 @@ function carregarTabelaEstatica() {
 
     // 🔴 ATUALIZE OS PONTOS AQUI TODA SEGUNDA-FEIRA 🔴
     const piruletas = [
-        { time: "CR 100 CAPACIDADE", cartoleiro: "Diego 🐫", escudo: escudoPadrao, rodada: 94.48, total: 2082.95 },
-        { time: "AUDAZ33 F.C.", cartoleiro: "Bola 🦍",  escudo: escudoPadrao, rodada: 95.25, total: 1951.27 },
-        { time: "SEM CAPACIDADE FC", cartoleiro: "Kaio 🦄",  escudo: escudoPadrao, rodada: 79.50, total: 2064.72 },
-        { time: "SIRIREI", cartoleiro: "Siri 🦀",  escudo: escudoPadrao, rodada: 106.29, total: 2006.78 },
-        { time: "AREIA BARÇA F.C. 2.0", cartoleiro: "Mark 🐷",  escudo: escudoPadrao, rodada: 92.85, total: 1916.68 },
-        { time: "PK DELAS SPORT", cartoleiro: "Yago 🐃",  escudo: escudoPadrao, rodada: 109.03, total: 2042.03 },
+        { time: "CR 100 CAPACIDADE", cartoleiro: "Diego 🐫", escudo: escudoPadrao, rodada: 0.0, total: 3151.02 },
+        { time: "AUDAZ33 F.C.", cartoleiro: "Bola 🦍",  escudo: escudoPadrao, rodada: 0.0, total: 2670.08 },
+        { time: "SEM CAPACIDADE FC", cartoleiro: "Kaio 🦄",  escudo: escudoPadrao, rodada: 0.0, total: 3254.33 },
+        { time: "SIRIREI", cartoleiro: "Siri 🦀",  escudo: escudoPadrao, rodada: 0.0, total: 3166.28 },
+        { time: "AREIA BARÇA F.C. 2.0", cartoleiro: "Mark 🐷",  escudo: escudoPadrao, rodada: 0.0, total: 2930.63 },
+        { time: "PK DELAS SPORT", cartoleiro: "Yago 🐃",  escudo: escudoPadrao, rodada: 0.0, total: 3289.10 },
         // { time: "Nome do Time", cartoleiro: "Pato 🦆",  escudo: escudoPadrao, rodada: 30.50, total: 800.00 },
-        { time: "OS 100 CAPACIDADE", cartoleiro: "Prego 🦓", escudo: escudoPadrao, rodada: 69.00, total: 1923.10 }
+        { time: "OS 100 CAPACIDADE", cartoleiro: "Prego 🦓", escudo: escudoPadrao, rodada: 0.0, total: 2902.01 }
     ];
 
     // O código ordena automaticamente do MAIOR para o MENOR total de pontos
@@ -224,6 +224,7 @@ const textoMark = document.getElementById('texto-mark-goku');
 // A lista com as 5 imagens (troque pelos nomes reais dos seus arquivos)
 const imagensEvolucao = [
     "img/Mark.jpg",
+    "img/Mark.jpg",
     "img/MARK/MARK1.jpg", 
     "img/MARK/MARK2.jpg", 
     "img/MARK/MARK4.jpg", 
@@ -233,6 +234,7 @@ const imagensEvolucao = [
 
 // As frases de zoeira que mudam junto com a imagem
 const frasesEvolucao = [
+    "Fase 0: Nasce o acefalo da bola...",
     "Fase 0: Nasce o acefalo da bola...",
     "Fase 1: O Início da Ilusão...",
     "Fase 2: Treinando pesado pra ficar na lanterna",
@@ -255,4 +257,58 @@ imgMark.addEventListener('click', () => {
     // Atualiza a imagem e o texto na tela
     imgMark.src = imagensEvolucao[faseAtual];
     textoMark.textContent = frasesEvolucao[faseAtual];
+});
+
+/* === CALCULADORA DE TÍTULO DO MARK 2027 === */
+const btnProbMark = document.getElementById('btn-prob-mark');
+const areaCalculo = document.getElementById('area-calculo');
+const barraProgresso = document.getElementById('barra-progresso');
+const numeroProb = document.getElementById('numero-probabilidade');
+const statusProb = document.getElementById('status-probabilidade');
+
+btnProbMark.addEventListener('click', () => {
+    // Reseta o visual e trava o botão
+    btnProbMark.disabled = true;
+    btnProbMark.textContent = "Calculando...";
+    areaCalculo.style.display = "block";
+    numeroProb.classList.remove('bagre-confirmado');
+    numeroProb.style.color = "var(--gold)";
+    barraProgresso.style.backgroundColor = "var(--gold)";
+    barraProgresso.style.width = "15%";
+    statusProb.textContent = "Analisando histórico de bagre...";
+
+    // Faz os números ficarem girando aleatoriamente enquanto carrega
+    const giroNumeros = setInterval(() => {
+        const numAleatorio = Math.floor(Math.random() * 89) + 10;
+        numeroProb.textContent = `${numAleatorio}%`;
+    }, 80);
+
+    // Etapa 1 (1,2 segundos)
+    setTimeout(() => {
+        barraProgresso.style.width = "55%";
+        statusProb.textContent = "Consultando as Esferas do Dragão...";
+    }, 1200);
+
+    // Etapa 2 (2,4 segundos)
+    setTimeout(() => {
+        barraProgresso.style.width = "88%";
+        statusProb.textContent = "Simulando 14 milhões de cenários no Cartola...";
+    }, 2400);
+
+    // Resultado Final (3,6 segundos)
+    setTimeout(() => {
+        clearInterval(giroNumeros); // Para os números aleatórios
+        
+        barraProgresso.style.width = "3%"; // Deixa uma lasquinha visível na barra
+        barraProgresso.style.backgroundColor = "var(--red-bagre)";
+        
+        numeroProb.textContent = "1%";
+        numeroProb.classList.add('bagre-confirmado');
+        numeroProb.style.color = "var(--red-bagre)";
+        
+        statusProb.textContent = "Margem de erro: 1% para menos. Foco em 2028! 🐷";
+        
+        btnProbMark.disabled = false;
+        btnProbMark.textContent = "Recalcular (Vai dar na mesma)";
+    }, 3600);
 });
